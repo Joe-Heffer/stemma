@@ -15,7 +15,7 @@ dependencies = [
     "numpy>=2.5.5",
     "pretty_midi>=0.2.10",
     "pyloudnorm>=0.1.1",
-    "pyyaml>=6.0.4",
+    "pyyaml>=6.0.5",
     "scipy>=1.13",
     "soundfile>=0.12",
 ]
@@ -31,7 +31,7 @@ plot = ["matplotlib>=3.8"]
 stemma = "stemma.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.17.7"]
+dev = ["pytest>=8", "ruff>=0.17.8"]
 
 [build-system]
 requires = ["hatchling>=1.33.0"]
