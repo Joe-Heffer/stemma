@@ -57,7 +57,7 @@ jobs:
           token: ${{ env.GH_TOKEN }}
           skip-github-pull-request: true
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.propose.outputs.release_created == 'true' || steps.publish.outputs.release_created == 'true'
         with:
           ref: ${{ steps.publish.outputs.tag_name || steps.propose.outputs.tag_name }}
