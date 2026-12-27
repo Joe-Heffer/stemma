@@ -58,7 +58,9 @@ exists. Update the skills when you change the CLI.
 7. **Commit** after each working revision (validate passes, chain runs, no
    new warnings you have not explained). The message describes the musical
    change ("Lead: answer phrase climbs to G5 to lift into the outro"), not the
-   file edits. Add a line to the revision log in `notes.md`.
+   file edits. Start the subject with a Conventional Commits prefix, which
+   decides releases: `feat:` for a new track or capability, `fix:` for a
+   correction, `docs:`, `ci:` or `chore:` otherwise. Add a line to the revision log in `notes.md`.
 8. When the section works, run `stemma all <slug>` for the whole track.
 9. To check that parts read sensibly, or when sheet music is wanted, run
    `stemma score <slug>` (MusicXML, LilyPond and, with `lilypond`, PDF in

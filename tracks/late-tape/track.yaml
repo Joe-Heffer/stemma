@@ -1,0 +1,69 @@
+# Late Tape: a 46-second lo-fi hip hop loop. See src/stemma/schema/track.schema.json.
+title: "Late Tape"
+tempo: 84
+key: F major
+time_signature: [4, 4]
+sample_rate: 48000
+seed: 84
+
+sections:
+  - {name: intro, bars: 4, description: "keys alone for two bars, then kick and hats; bass enters in bar 3"}
+  - {name: main, bars: 8, description: "full kit, bass, keys and the lead melody; fill in the last bar"}
+  - {name: outro, bars: 4, description: "lead drops out, drums thin to kick and rim, ends on a held Fmaj9"}
+
+parts:
+  - name: drums
+    role: drums
+    source: builtin
+    generator: parts/drums.py
+    sound: {preset: kit, params: {kick_hz: 65.4, kick_decay: 0.2}}   # kick tuned to C2, the fifth
+    mix: {gain_db: -2}
+
+  - name: bass
+    role: bass
+    source: builtin
+    generator: parts/bass.py
+    sound: {preset: sine, params: {attack: 0.01, release: 0.08, drive: 0.6}}
+    score: {clef: bass_8}
+    mix:
+      gain_db: -4
+      fx: [{type: highpass, cutoff_hz: 35}]
+
+  - name: keys
+    role: harmony
+    source: builtin
+    generator: parts/keys.py
+    sound:
+      preset: pluck
+      params: {wave: triangle, sustain: 0.35, decay: 0.9, release: 0.6, cutoff: 1400, filter_env: 1.2, voices: 2, detune_cents: 6, spread: 0.4}
+    mix:
+      gain_db: -6
+      pan: -0.1
+      sends: {verb: -8}
+      fx: [{type: highpass, cutoff_hz: 150}]
+
+  - name: lead
+    role: lead
+    source: builtin
+    generator: parts/lead.py
+    sound: {preset: pulse-lead, params: {cutoff: 1200, vibrato_cents: 10}}
+    mix:
+      gain_db: -7
+      pan: 0.15
+      sends: {verb: -6}
+      fx: [{type: highpass, cutoff_hz: 200}]
+
+buses:
+  - name: verb
+    fx:
+      - {type: highpass, cutoff_hz: 300}
+      - {type: reverb, room_size: 0.6, damping: 0.6, wet: 1.0, dry: 0.0, width: 1.0}
+
+# Off-beat eighths are swung to the triplet, so notate on a 24 grid.
+score: {grid: 24}
+
+master:
+  lufs: -14
+  true_peak: -1
+  tail_seconds: 2
+  fade_out_seconds: 1
