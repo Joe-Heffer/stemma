@@ -1,0 +1,72 @@
+name: Release
+
+# Runs after CI passes on main. release-please opens or updates the release PR,
+# the workflow merges it, and release-please then tags and publishes the release.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write # release-please creates its labels
+  pull-requests: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  # A personal access token is optional. See "Releases" in README.md.
+  GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push')
+    steps:
+      - id: propose
+        uses: googleapis/release-please-action@v5
+        with:
+          token: ${{ env.GH_TOKEN }}
+
+      # Merged here rather than with auto-merge: events raised by GITHUB_TOKEN
+      # start no workflows, so nothing else would tag the release.
+      - name: Merge the release PR
+        id: merge
+        run: |
+          number=$(gh pr list --base main --label 'autorelease: pending' \
+            --json number,headRefName,isCrossRepository \
+            --jq '[.[] | select((.isCrossRepository | not) and
+                  (.headRefName | startswith("release-please--")))][0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr merge "$number" --squash
+            echo "merged=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - id: publish
+        if: steps.merge.outputs.merged == 'true'
+        uses: googleapis/release-please-action@v5
+        with:
+          token: ${{ env.GH_TOKEN }}
+          skip-github-pull-request: true
+
+      - uses: actions/checkout@v4
+        if: steps.propose.outputs.release_created == 'true' || steps.publish.outputs.release_created == 'true'
+        with:
+          ref: ${{ steps.publish.outputs.tag_name || steps.propose.outputs.tag_name }}
+      - uses: astral-sh/setup-uv@v7
+        if: steps.propose.outputs.release_created == 'true' || steps.publish.outputs.release_created == 'true'
+      - name: Attach the wheel and sdist to the release
+        if: steps.propose.outputs.release_created == 'true' || steps.publish.outputs.release_created == 'true'
+        run: |
+          uv build
+          gh release upload "$TAG" dist/*
+        env:
+          TAG: ${{ steps.publish.outputs.tag_name || steps.propose.outputs.tag_name }}

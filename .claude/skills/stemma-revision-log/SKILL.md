@@ -64,10 +64,12 @@ git add tracks/<slug>/track.yaml tracks/<slug>/notes.md tracks/<slug>/parts trac
 git commit
 ```
 
-The message describes the musical change, not the file edits:
+The message describes the musical change, not the file edits. It starts with a
+Conventional Commits prefix, which decides releases (`feat:` for a new track
+or section, `fix:` for a correction to one):
 
-* Good: “Lead: answer phrase climbs to G5 to lift into the outro”.
-* Good: “Bass ducks under the kick so the low end stops blurring”.
+* Good: “feat: lead answer phrase climbs to G5 to lift into the outro”.
+* Good: “fix: bass ducks under the kick so the low end stops blurring”.
 * Poor: “Update track.yaml and lead.py”.
 
 Add a body line with the key figures if they help a reader of `git log`.

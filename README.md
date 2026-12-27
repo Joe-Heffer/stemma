@@ -158,6 +158,33 @@ adding licensed sounds. Each is a step-by-step procedure with the exact
 commands and the figures to read. CLAUDE.md lists them; `tests/test_skills.py`
 keeps their commands in step with the CLI.
 
+## Releases
+
+Releases are automatic. When CI passes on `main`, the `Release` workflow uses
+[release-please](https://github.com/googleapis/release-please) to open a
+release PR that bumps the version and updates `CHANGELOG.md`, merges it, tags
+the release and attaches the wheel and sdist.
+
+The commit subject decides what is released, following
+[Conventional Commits](https://www.conventionalcommits.org/):
+
+| Prefix | Effect (before 1.0) |
+|--------|---------------------|
+| `fix:`, `deps:` | patch release |
+| `feat:` | minor release |
+| `feat!:` or a `BREAKING CHANGE:` footer | minor release |
+| `docs:`, `ci:`, `test:`, `chore:`, `refactor:` | none on their own |
+
+A squash merge takes the PR title, or the commit subject if the PR has one
+commit, so put the prefix there.
+
+The repository needs one of these so the workflow can open the release PR:
+
+* **Settings → Actions → General → Allow GitHub Actions to create and approve
+  pull requests**, or
+* a `RELEASE_PLEASE_TOKEN` secret holding a fine-grained token with read and
+  write access to contents, issues and pull requests.
+
 ## Repository layout
 
 ```
