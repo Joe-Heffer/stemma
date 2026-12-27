@@ -164,6 +164,7 @@ keeps their commands in step with the CLI.
 CLAUDE.md                 instructions for agents working in this repo
 .claude/skills/           agent skills: new track, write a part, mix revision, master, …
 docs/mixing.md            mixing and mastering reference
+docs/audio-tools.md       AI tools and models considered (stems, transcription, generation)
 src/stemma/               the package and CLI
   schema/track.schema.json  JSON Schema for track.yaml
   render/                 builtin synth, FluidSynth, sfizz, Csound and Faust backends
