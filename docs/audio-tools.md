@@ -54,7 +54,9 @@ audio. It points to Essentia, which is AGPL-3.0, so try `librosa` first.
 ## Running Demucs outside the project
 
 ```sh
-uvx --python 3.12 --torch-backend cpu demucs -d cpu -n htdemucs -o OUT_DIR "song.wav"
+uvx --python 3.12 --torch-backend cpu --with numpy demucs -d cpu -n htdemucs -o OUT_DIR "song.wav"
 ```
 
-Stems are written to `OUT_DIR/htdemucs/<file name>/`.
+Stems are written to `OUT_DIR/htdemucs/<file name>/`. Demucs 4.1.0 needs the
+`--with numpy`. On the reference machine a 5 min 19 s file took about 3.5
+minutes, including start-up.
