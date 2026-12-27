@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "f589b6bb84b6d022a6ebdc1c8f1db27d53052910",
+  "packages": {
+    ".": {
+      "release-type": "python",
+      "package-name": "stemma",
+      "include-component-in-tag": false,
+      "bump-minor-pre-major": true,
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "uv.lock",
+          "jsonpath": "$.package[?(@.name.value=='stemma')].version"
+        }
+      ]
+    }
+  }
+}
