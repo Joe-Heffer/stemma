@@ -41,10 +41,12 @@ jobs:
       - name: Merge the release PR
         id: merge
         run: |
-          number=$(gh pr list --base main --label 'autorelease: pending' \
-            --json number,headRefName,isCrossRepository \
-            --jq '[.[] | select((.isCrossRepository | not) and
-                  (.headRefName | startswith("release-please--")))][0].number // empty')
+          # The REST list, because `gh pr list --label` uses the search index,
+          # which lags behind a label release-please has only just added.
+          number=$(gh api "repos/$GH_REPO/pulls?state=open&base=main&per_page=100" \
+            --jq '[.[] | select(.head.repo.full_name == env.GH_REPO and
+                  (.head.ref | startswith("release-please--")) and
+                  any(.labels[]; .name == "autorelease: pending"))][0].number // empty')
           if [ -n "$number" ]; then
             gh pr merge "$number" --squash
             echo "merged=true" >> "$GITHUB_OUTPUT"
