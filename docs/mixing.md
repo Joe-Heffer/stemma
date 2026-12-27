@@ -2,7 +2,7 @@
 
 This is the reference for everything between rendered stems and the master:
 effects, sidechain, automation, buses, the mastering chain and the figures
-`analyse` reports. CLAUDE.md gives the order of work; this file gives the
+`analyse` reports. CLAUDE.md gives the order of work; this page gives the
 parameters.
 
 ## Signal flow
@@ -157,7 +157,7 @@ for corrective work on the whole stereo file. Both are optional.
 ## Reading the analysis
 
 Each `analyse` run measures stems (post-fader), the mix and the master.
-Beyond the fields in CLAUDE.md’s table:
+Beyond the fields in the table in [CLAUDE.md](https://github.com/Joe-Heffer/stemma/blob/main/CLAUDE.md):
 
 | Field | Meaning | Typical aims |
 |-------|---------|--------------|

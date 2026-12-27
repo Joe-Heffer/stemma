@@ -1,0 +1,28 @@
+title: Stemma
+description: Command-line tooling that lets an AI agent produce music from a written brief.
+url: https://joe-heffer.github.io
+baseurl: /stemma
+repository: Joe-Heffer/stemma
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+relative_links:
+  enabled: true
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}
+nav:
+  - {title: Home, url: /}
+  - {title: Getting started, url: /getting-started.html}
+  - {title: Tracks and the spec, url: /tracks.html}
+  - {title: Commands, url: /commands.html}
+  - {title: Sound sources, url: /sources.html}
+  - {title: ElevenLabs audio, url: /elevenlabs.html}
+  - {title: Mixing and mastering, url: /mixing.html}
+  - {title: Sheet music, url: /sheet-music.html}
+  - {title: Working with agents, url: /agents.html}
+  - {title: Licences, url: /licences.html}

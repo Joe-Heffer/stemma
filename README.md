@@ -15,6 +15,8 @@ tracks and sounds from a written brief, with no DAW and no GUI.
   agent can “hear” its work and iterate. `stemma plot` draws spectra, a
   spectrogram and loudness over time as PNGs it can look at.
 
+Documentation: <https://joe-heffer.github.io/stemma/>
+
 ## Prerequisites
 
 Required:
@@ -163,7 +165,7 @@ keeps their commands in step with the CLI.
 ```
 CLAUDE.md                 instructions for agents working in this repo
 .claude/skills/           agent skills: new track, write a part, mix revision, master, …
-docs/mixing.md            mixing and mastering reference
+docs/                     the documentation site (GitHub Pages), including mixing.md
 src/stemma/               the package and CLI
   schema/track.schema.json  JSON Schema for track.yaml
   render/                 builtin synth, FluidSynth, sfizz, Csound and Faust backends
